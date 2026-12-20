@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joyfulchurch1045.github.io/joyfulchurch/sitemap.xml
