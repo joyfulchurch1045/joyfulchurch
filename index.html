@@ -6932,7 +6932,7 @@ button { -webkit-tap-highlight-color: transparent; }
       </section>
     </div>
 
-    <p class="privacy-line">남겨 주신 이름·연락처·기도제목은 방문 안내와 기도를 위해서만 사용하며, 다른 목적에는 사용하지 않습니다. 폼 전송은 FormSubmit을 거쳐 교회의 네이버 메일로 전달됩니다.</p>
+    <p class="privacy-line">남겨 주신 이름·연락처·기도제목은 방문 안내와 기도를 위해서만 사용하며, 다른 목적에는 사용하지 않습니다. 폼 전송은 Web3Forms를 거쳐 교회의 네이버 메일로 전달됩니다.</p>
   </div>
 </section>
 
@@ -7211,7 +7211,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
   /* ---------- form submit ---------- */
   function sendForm(payload) {
-    return fetch('https://formsubmit.co/ajax/yoonisc@naver.com', {
+    return fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
@@ -7251,14 +7251,15 @@ button { -webkit-tap-highlight-color: transparent; }
       vSendErr.hidden = true;
       vBtn.disabled = true;
       sendForm({
-        _subject: '[기쁨이 넘치는 교회] 새가족 방문 문의 — ' + nm,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: 'ed1bf07e-93ce-48aa-9f2b-26178667a685',
+        subject: '[기쁨이 넘치는 교회] 새가족 방문 문의 — ' + nm,
+        from_name: '기쁨이 넘치는 교회 홈페이지',
         '구분': '새가족 방문 문의',
         '이름': nm,
         '연락처': phone || '미입력',
         '참석 희망 예배': svcLabel,
-        '함께 나눌 말': vMsg || '없음'
+        '함께 나눌 말': vMsg || '없음',
+        botcheck: false
       }).then(function (ok) {
         if (!ok) throw new Error('send failed');
         d.getElementById('vDoneTitle').textContent = '감사합니다, ' + nm + ' 님.';
@@ -7366,12 +7367,13 @@ button { -webkit-tap-highlight-color: transparent; }
       pSendErr.hidden = true;
       pBtn.disabled = true;
       sendForm({
-        _subject: '[기쁨이 넘치는 교회] 기도제목 — ' + nm,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: 'ed1bf07e-93ce-48aa-9f2b-26178667a685',
+        subject: '[기쁨이 넘치는 교회] 기도제목 — ' + nm,
+        from_name: '기쁨이 넘치는 교회 홈페이지',
         '구분': '기도제목',
         '이름': nm,
-        '기도제목': txt.slice(0, 200)
+        '기도제목': txt.slice(0, 200),
+        botcheck: false
       }).then(function (ok) {
         if (!ok) throw new Error('send failed');
         var now = new Date();
