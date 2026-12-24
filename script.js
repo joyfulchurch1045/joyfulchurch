@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 5. 설교 묵상 메모 자동 저장 (localStorage)
   const sermonMemo = document.getElementById("sermonMemo");
   const memoStatus = document.getElementById("memoStatus");
-  const MEMO_KEY = "joyful_church_sermon_memo_20261220";
+  const MEMO_KEY = "joyful_church_sermon_memo_20261225";
 
   if (sermonMemo) {
     const saved = localStorage.getItem(MEMO_KEY);
@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. 이번 주의 기도제목 체크리스트
   const prayerItems = document.querySelectorAll("#prayerList li");
   const prayerCounter = document.getElementById("prayerCounter");
-  const PRAYER_KEY = "joyful_church_prayers_20261220";
+  const PRAYER_KEY = "joyful_church_prayers_20261225";
   let prayedSet = new Set(JSON.parse(localStorage.getItem(PRAYER_KEY) || "[]"));
 
   function updatePrayerUI() {
